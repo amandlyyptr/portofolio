@@ -101,7 +101,7 @@ h2 {
   font-size: 2rem;
 }
 
-/* Skills: Mendatar dengan Ikon dan Animasi */
+/* Skills: Mendatar dengan Ikon, Nama, dan Deskripsi Singkat */
 .skills-container {
   display: flex !important;
   flex-wrap: wrap;
@@ -138,23 +138,41 @@ h2 {
 
 .skill-item {
   display: flex !important;
-  align-items: center;
+  align-items: flex-start; /* Align top untuk deskripsi yang mungkin wrap */
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem !important;
+  padding: 0.8rem 1rem !important; /* Tambah padding untuk ruang deskripsi */
   background-color: #e3f2fd !important;
   border: 1px solid #bbdefb;
   border-radius: 20px !important;
   font-weight: 500;
   font-size: 0.95rem;
   transition: all 0.3s ease;
-  white-space: nowrap;
-  min-width: fit-content;
+  white-space: normal; /* Izinkan wrap untuk deskripsi */
+  min-width: 150px; /* Minimum lebar agar deskripsi muat */
+  max-width: 250px; /* Batasi lebar agar tidak terlalu panjang */
+  text-align: left; /* Align teks ke kiri untuk readability */
+}
+
+.skill-name {
+  font-weight: 600;
+  color: #333;
+  margin-right: 0.3rem;
+}
+
+.skill-desc {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #666;
+  flex: 1; /* Ambil sisa ruang */
+  line-height: 1.3;
 }
 
 .skill-item i {
   font-size: 1.1rem;
   color: #1976d2 !important;
+  margin-top: 0.1rem; /* Align ikon dengan teks */
+  flex-shrink: 0; /* Jangan shrink ikon */
 }
 
 /* Animasi Goyang (Shake) saat Hover */
@@ -343,13 +361,25 @@ footer {
   .skills-list {
     gap: 0.5rem !important;
     justify-content: center !important;
-    flex-direction: row !important; /* Tetap mendatar di mobile */
+    flex-direction: row !important; /* Tetap mendatar, tapi wrap lebih banyak */
   }
   
   .skill-item {
-    padding: 0.4rem 0.8rem;
+    padding: 0.6rem 0.8rem;
     font-size: 0.9rem;
-    flex: 1 1 45%; /* Wrap 2 per baris di mobile */
+    min-width: 120px; /* Kurangi min-width di mobile */
+    max-width: 200px;
+    flex-direction: column; /* Stack vertikal di mobile jika terlalu sempit */
+    text-align: center;
+  }
+  
+  .skill-name {
+    margin-right: 0;
+    margin-bottom: 0.2rem;
+  }
+  
+  .skill-desc {
+    font-size: 0.8rem;
   }
   
   .project-list {
